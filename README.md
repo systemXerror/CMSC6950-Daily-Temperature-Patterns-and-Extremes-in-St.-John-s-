@@ -13,7 +13,7 @@ report outputs will be published in subsequent reviewed stages.
 ## Set up in VS Code on Windows
 
 Open this repository folder in VS Code and choose **Terminal > New Terminal**.
-Use Python 3.12. These PowerShell commands do not require environment activation:
+Use Python 3.14. These PowerShell commands do not require environment activation:
 
 ```powershell
 py -3.14 -m venv .venv
