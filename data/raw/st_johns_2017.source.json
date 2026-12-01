@@ -1,0 +1,7 @@
+{
+  "url": "https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=50089&Year=2017&Month=1&Day=1&timeframe=2&submit=Download+Data",
+  "retrieved_utc": "2026-11-29T20:29:19.553721+00:00",
+  "station_id": 50089,
+  "climate_id": "8403505",
+  "sha256": "3a69a365fdb8866f43d2edb7415913726201a6d47d529bbcfde03f1dfbe66cec"
+}

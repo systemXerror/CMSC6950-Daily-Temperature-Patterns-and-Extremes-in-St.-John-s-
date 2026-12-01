@@ -1,77 +1,123 @@
-# Retrieve and check the 2025 observations
+# Retrieve the official weather data
 
-## What this first stage uses
+## Which data to select
 
-Environment and Climate Change Canada (ECCC), daily data for **ST. JOHN'S INTL A**,
-Newfoundland and Labrador. Station ID **50089**, climate ID **8403505**, year **2025**.
-The three measurements are maximum, minimum and mean temperature in degrees Celsius.
-The approved 2015-2024 reference data will be published in a later stage.
+| Field | Required value |
+|---|---|
+| Provider | Environment and Climate Change Canada (ECCC) |
+| Website | https://climate.weather.gc.ca/historical_data/search_historic_data_e.html |
+| Station | ST. JOHN'S INTL A, Newfoundland and Labrador |
+| Station ID | 50089 |
+| Climate ID | 8403505 |
+| Interval | Daily |
+| Study year | 2025 |
+| Reference years | 2015-2024 |
+| Measurements | Daily maximum, minimum and mean temperature, degrees Celsius |
 
-## Website route
+Do not substitute Saint John, New Brunswick, another St. John's station or
+another station identifier just because the names look similar.
 
-1. Open [ECCC Historical Data](https://climate.weather.gc.ca/historical_data/search_historic_data_e.html).
-2. Under **Search by Station Name**, enter `JOHN`, choose **contains**, and search
-   for stations with data available in 2025.
-3. Find **ST. JOHN'S INTL A**, province **NL**. Select the **Daily** interval,
-   year **2025**, and January, then choose **Go**. Check station ID **50089**
-   and climate ID **8403505**; similarly named stations are different datasets.
-4. Above the daily table, choose **Download Data** and the **CSV** format.
-5. Save the original file as `data/raw/st_johns_2025.csv` inside this project.
-   Do not resave the file through Excel, which can alter dates or values.
+## Option A: download through the website
 
-The search page and [official FAQ](https://climate.weather.gc.ca/FAQ_e.html)
-describe this route; the complete click sequence was not browser-tested during
-preparation. The FAQ says that a daily CSV download covers one year even when
-the displayed table shows one month.
+The official search page and FAQ were checked. ECCC's FAQ describes selecting
+a station, date and data interval, choosing **Go**, and downloading CSV above
+the data table. Daily downloads cover one year. The exact station search/result
+click sequence below is guidance rather than an end-to-end browser verification;
+the automated browser connection was unavailable during preparation. No separate
+screenshots were attached; the approved proposal contains the initial data plot.
 
-If station search is confusing, this [tested direct CSV download](https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=50089&Year=2025&Month=1&Day=1&timeframe=2&submit=Download+Data)
-selects the required station, daily interval and year explicitly.
+1. Open the Historical Data website listed above.
+2. Under **Search by Station Name**, enter `JOHN` and choose **contains**.
+   Select **with data available between**, with start year 2015 and end year
+   2025, then submit the station search.
+3. Find **ST. JOHN'S INTL A** in **NL**. Select **Daily** as the data interval,
+   year **2025**, and January as the initial displayed month, then choose
+   **Go**. If several similarly named stations appear, verify station ID
+   **50089** and climate ID **8403505** before using the data.
+4. Above the daily table, choose **Download Data** and the **CSV** option.
+   The displayed table may show one month, but ECCC documents the daily CSV
+   download as a whole year. Confirm this by checking the first and last dates.
+5. Save the file in the project folder `data/raw` as `st_johns_2025.csv`.
+   Keep the original contents; do not open and resave it in Excel.
+6. Repeat for each year **2015 through 2024**, naming files
+   `st_johns_2015.csv`, ..., `st_johns_2024.csv`.
 
-## Run it in VS Code
+If the station search is confusing, use the verified direct request below.
+It selects the station and daily interval explicitly:
 
-Open the project folder, select **Terminal > New Terminal**, and use the
-environment setup in README.md. Then run:
+https://climate.weather.gc.ca/climate_data/bulk_data_e.html?format=csv&stationID=50089&Year=2025&Month=1&Day=1&timeframe=2&submit=Download+Data
+
+Change only `Year=2025` to the desired year. `timeframe=2` requests daily data.
+The request was used successfully to obtain all eleven yearly files for this
+project. Website availability and future revisions are outside the project.
+
+Official download guidance: https://climate.weather.gc.ca/FAQ_e.html
+
+## Option B: run the beginner-friendly downloader in VS Code
+
+Open the project folder in VS Code and select **Terminal > New Terminal**.
+After the Python environment setup in the README, start with one year:
 
 ```powershell
 .\.venv\Scripts\python.exe download_data.py --years 2025
 ```
 
-The script downloads missing files, validates them, and writes a `.source.json`
-record with the URL and SHA256 fingerprint. An unchanged existing CSV is
-validated and reused. A manually supplied file's original retrieval time is
-recorded as unknown if no source record exists. To intentionally replace the
-cached CSV with a new official download, add `--refresh`.
+Then request the complete approved period:
 
-## Check the result
-
-1. Expand `data/raw` in VS Code. Check for `st_johns_2025.csv` and
-   `st_johns_2025.source.json`.
-2. Open the CSV as text. Check the station name and climate ID above. The dates
-   must run from **2025-01-01** to **2025-12-31**, with 365 dated rows plus a header.
-3. In the supplied download there are **360 valid temperatures per variable**.
-   A dated row is not necessarily a measured temperature. The script should say:
-
-```text
-Checked cached st_johns_2025.csv: 365 dated rows, 360 valid mean temperatures
+```powershell
+.\.venv\Scripts\python.exe download_data.py --years 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
 ```
 
-4. Run the tests:
+The program saves `data/raw/st_johns_YYYY.csv` and a corresponding
+`st_johns_YYYY.source.json`. The JSON records where the file came from and
+its SHA256 identity. Valid existing files are reused, so a normal rerun does
+not silently replace your data. To deliberately obtain a fresh copy, use
+`--refresh`; record that change and rerun downstream analysis.
+
+For manually downloaded files, run the downloader without `--refresh` to check
+the cache and generate any missing metadata. A metadata generation timestamp
+does not prove the original retrieval time of a manually supplied file.
+
+## How to tell whether retrieval worked
+
+1. In VS Code's Explorer, expand `data/raw`. There should be eleven CSV files
+   and eleven matching source JSON records after the complete download.
+2. Open a CSV as text. The header should include **Station Name**, **Climate
+   ID**, **Date/Time**, **Max Temp**, **Min Temp** and **Mean Temp**. The file
+   must not contain a website login/error page instead of data.
+3. Check station **ST. JOHN'S INTL A** and climate ID **8403505**. For each
+   file, dates should run from January 1 through December 31 of its named year,
+   with one row per date.
+4. Expect **366 rows in 2016, 2020 and 2024**, and **365 rows in other years**,
+   excluding the header. Across 2015-2025 that is **4,018 dated rows**. A dated
+   row can still have a missing temperature, so row count is not completeness.
+5. Run the data-processing tests:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/test_data_processing.py -q
 ```
 
-Expected result for this package: **11 passed**. The tests use small artificial
-examples with known answers; the downloader separately validates the real CSV.
+6. Once the analysis runner is included in your published stage, run:
 
-## What the two code files do
+```powershell
+.\.venv\Scripts\python.exe run_analysis.py
+```
 
-- `download_data.py` builds the official URL, obtains or reuses the CSV, calls
-  the checks, and records its source and fingerprint.
-- `data_processing.py` reads the original data, verifies the station and dates,
-  keeps missing values missing, excludes flagged measurements, and prepares a
-  complete calendar. It rejects duplicate dates and inverted maximum/minimum
-  pairs. The raw CSV is never changed by cleaning.
+Inspect `outputs/tables/quality_by_year.csv` and
+`outputs/tables/monthly_summary.csv`. These tables expose missing/flagged
+observations and coverage rather than hiding gaps in a plot. The original
+2025 proposal download had five missing values in each temperature variable;
+a later official download may differ, so use the current audit rather than
+assuming the old count remains correct.
 
-Future analysis will use these checked observations to calculate daily
-temperature range and compare 2025 with the approved reference period.
+## If something fails
+
+- **Python is not found:** install Python 3.14 and reopen the terminal; then
+  recreate `.venv` using the README instructions.
+- **No module named ...:** use the environment's Python to install
+  `requirements.txt`; do not mix a different Python interpreter with this one.
+- **Network or website error:** retain existing raw files and retry later.
+  You can use Option A. Do not substitute data from Kaggle.
+- **Wrong station/date or invalid CSV:** stop and correct the source before
+  generating results. The checks are designed to prevent a plausible-looking
+  plot from being made from the wrong station or an incomplete response.
