@@ -48,7 +48,7 @@ def clean_year(raw, year):
             raise ValueError(f"Unexpected nonnumeric value in {label}")
         if values.dropna().isin([float("inf"), float("-inf")]).any():
             raise ValueError(f"Infinite value in {label}")
-        flags = raw[label + " Flag"].fillna("").astype(str).str.strip()
+        flags = raw[label + " Flag"].astype("string").fillna("").str.strip()
         quality[short + "_missing_in_source"] = int(values.isna().sum())
         quality[short + "_flagged_rows"] = int(flags.ne("").sum())
         quality[short + "_flagged_numeric_excluded"] = int(

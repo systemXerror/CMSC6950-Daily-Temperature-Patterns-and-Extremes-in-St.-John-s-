@@ -1,0 +1,108 @@
+{
+  "station": "ST. JOHN'S INTL A",
+  "station_id": 50089,
+  "climate_id": "8403505",
+  "target_year": 2025,
+  "baseline_years": [
+    2015,
+    2024
+  ],
+  "calendar_rows_all_years": 4018,
+  "target_calendar_rows": 365,
+  "target_valid_days": {
+    "tmax": 360,
+    "tmin": 360,
+    "tmean": 360,
+    "dtr": 360
+  },
+  "target_mean_dtr": 8.55,
+  "target_max_dtr": 20.6,
+  "target_max_dtr_date": "2025-06-25",
+  "warmest_eligible_month": {
+    "month": 7,
+    "mean_c": 18.42413793103448
+  },
+  "coldest_eligible_month": {
+    "month": 2,
+    "mean_c": -4.592592592592593
+  },
+  "warm_extremes_95": {
+    "valid_days": 360,
+    "extreme_days": 32,
+    "fraction": 0.08888888888888889
+  },
+  "cold_extremes_05": {
+    "valid_days": 360,
+    "extreme_days": 12,
+    "fraction": 0.03333333333333333
+  },
+  "sensitivity": [
+    {
+      "upper_quantile": 0.9,
+      "lower_quantile": 0.09999999999999998,
+      "kind": "warm",
+      "valid_days": 360,
+      "extreme_days": 48,
+      "fraction": 0.13333333333333333
+    },
+    {
+      "upper_quantile": 0.9,
+      "lower_quantile": 0.09999999999999998,
+      "kind": "cold",
+      "valid_days": 360,
+      "extreme_days": 25,
+      "fraction": 0.06944444444444445
+    },
+    {
+      "upper_quantile": 0.95,
+      "lower_quantile": 0.050000000000000044,
+      "kind": "warm",
+      "valid_days": 360,
+      "extreme_days": 32,
+      "fraction": 0.08888888888888889
+    },
+    {
+      "upper_quantile": 0.95,
+      "lower_quantile": 0.050000000000000044,
+      "kind": "cold",
+      "valid_days": 360,
+      "extreme_days": 12,
+      "fraction": 0.03333333333333333
+    },
+    {
+      "upper_quantile": 0.975,
+      "lower_quantile": 0.025000000000000022,
+      "kind": "warm",
+      "valid_days": 360,
+      "extreme_days": 21,
+      "fraction": 0.058333333333333334
+    },
+    {
+      "upper_quantile": 0.975,
+      "lower_quantile": 0.025000000000000022,
+      "kind": "cold",
+      "valid_days": 360,
+      "extreme_days": 8,
+      "fraction": 0.022222222222222223
+    }
+  ],
+  "annual_trend": {
+    "n_years": 11,
+    "first_year": 2015,
+    "last_year": 2025,
+    "slope_c_per_year": 0.18801418959805324,
+    "intercept": -373.97535632978577,
+    "r_squared": 0.615928980848644,
+    "slope_ci_low": 0.07606199901985414,
+    "slope_ci_high": 0.2999663801762523,
+    "p_value": 0.004223193595537583
+  },
+  "methods": {
+    "flags": "Exclude all nonempty temperature flags; retain originals in raw files",
+    "monthly_coverage": "At least 90% of calendar days for each variable separately",
+    "baseline": "Pool eligible 2015-2024 months; at least 8 eligible years per month and variable; >=90% pooled coverage",
+    "quantiles": "Linear interpolation; strict > warm threshold and < cold threshold; equality is not extreme",
+    "annual_mean": "Calendar-day-weighted monthly means, requiring all 12 months eligible",
+    "trend_caution": "Exploratory OLS; 95% t interval assumes independent constant-variance approximately normal residuals; no autocorrelation adjustment or climate attribution"
+  }
+}

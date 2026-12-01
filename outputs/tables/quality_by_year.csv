@@ -1,0 +1,12 @@
+year,source_rows,tmax_missing_in_source,tmax_flagged_rows,tmax_flagged_numeric_excluded,tmin_missing_in_source,tmin_flagged_rows,tmin_flagged_numeric_excluded,tmean_missing_in_source,tmean_flagged_rows,tmean_flagged_numeric_excluded,expected_days,missing_date_rows,tmax_valid_days,tmax_missing_after_cleaning,tmin_valid_days,tmin_missing_after_cleaning,tmean_valid_days,tmean_missing_after_cleaning
+2015,365,0,0,0,0,0,0,0,0,0,365,0,365,0,365,0,365,0
+2016,366,0,1,1,1,1,0,1,1,0,366,0,365,1,365,1,365,1
+2017,365,2,2,0,0,2,2,2,2,0,365,0,363,2,363,2,363,2
+2018,365,1,4,3,1,4,3,2,4,2,365,0,361,4,361,4,361,4
+2019,365,6,6,0,6,6,0,6,6,0,365,0,359,6,359,6,359,6
+2020,366,5,5,0,5,5,0,5,5,0,366,0,361,5,361,5,361,5
+2021,365,7,7,0,7,7,0,7,7,0,365,0,358,7,358,7,358,7
+2022,365,9,9,0,9,9,0,9,9,0,365,0,356,9,356,9,356,9
+2023,365,1,1,0,1,1,0,1,1,0,365,0,364,1,364,1,364,1
+2024,366,3,3,0,3,3,0,3,3,0,366,0,363,3,363,3,363,3
+2025,365,5,5,0,5,5,0,5,5,0,365,0,360,5,360,5,360,5
