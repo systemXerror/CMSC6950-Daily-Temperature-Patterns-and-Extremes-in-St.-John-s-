@@ -2,7 +2,7 @@
 
 CMSC6950, Fall 2026. Wasif Azraf.
 
-## Current stage: reproducible analysis results
+## Current stage: reproducible figures
 
 The study compares 2025 daily temperatures at ST. JOHN'S INTL A, ECCC station
 50089 (climate ID 8403505), with observations from the same station in 2015-2024.
@@ -13,15 +13,17 @@ The ten-year reference is not a standard climate normal.
 | Day 01 - November 29 | 2025 data, retrieval and validation code, source records and 11 validation tests |
 | Day 02 - November 30 | Reference data, calculation functions, methods, dependencies and 11 calculation tests |
 | Day 03 - December 1 | Analysis runner, nine result tables, JSON summary and three runner tests |
+| Day 04 - December 2 | Seven reproducible figures, plotting script, plotting dependency and updated run instructions |
 
 These dates describe reviewed repository releases; files may be prepared
-locally earlier. Figures and the report are planned for the next stage.
+locally earlier.
 
 ## Reproduce in VS Code on Windows
 
-Use Python 3.14. Open the combined repository folder and select **Terminal >
-New Terminal**. If continuing from Day 02, reuse the existing environment and
-skip the first command. No new packages are required for Day 03.
+Use Python 3.14. Open this repository folder and select **Terminal > New
+Terminal**. If continuing from an earlier stage, reuse the existing `.venv`
+and skip the first command. Run the package-install command again: Day 04 adds
+Matplotlib for figures.
 
 ```powershell
 py -3.14 -m venv .venv
@@ -29,6 +31,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe download_data.py --years 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe run_analysis.py
+.\.venv\Scripts\python.exe make_figures.py
 ```
 
 The downloader validates and reuses the original CSVs. Each source record stores
@@ -40,8 +43,8 @@ Expected test result: **25 passed**. The original 22 tests cover data validation
 and individual calculations. Three new runner tests check the saved files and
 known results, exact reproducibility, rejection of an entirely missing study
 year, and correct unavailable-result handling. Tests write in temporary folders.
-Day 03 also handles empty flag columns explicitly as text; the exclusion rules
-and numerical methods are unchanged.
+The analysis handles empty flag columns explicitly as text. Day 04 uses the
+same verified data, exclusion rules and numerical methods as Day 03.
 
 The regression checks for known results refer to the versioned data included
 in this repository. If the official data are refreshed, investigate differences
@@ -94,6 +97,36 @@ assumes independent, approximately normal residuals with constant variance;
 it is not adjusted for serial dependence. The short record and single station
 limit inference. This is not a regional long-term climate estimate or attribution.
 
+## Reproduce the seven figures
+
+The figure script reads the saved tables and JSON summary. Run the following
+two commands from the repository folder to reproduce all seven figures:
+
+```powershell
+.\.venv\Scripts\python.exe run_analysis.py
+.\.venv\Scripts\python.exe make_figures.py
+```
+
+Each numbered PNG is saved under `outputs/figures/`. The script uses a
+consistent colour scheme, labelled units and readable legends. It can run
+without opening a plotting window. Missing observations remain gaps.
+
+| Figure | File | What it shows |
+|---|---|---|
+| 1 | [Daily temperatures](outputs/figures/01_daily_temperatures.png) | Daily minimum-to-maximum band, reported daily mean and trailing seven-day mean requiring complete windows |
+| 2 | [Monthly distributions](outputs/figures/02_monthly_distributions.png) | Daily mean-temperature boxplots: median, middle 50%, whiskers within 1.5 IQR and points beyond the whiskers |
+| 3 | [Daily temperature range](outputs/figures/03_daily_temperature_range.png) | Monthly mean DTR with one sample standard deviation on either side; these bars show spread, not confidence intervals |
+| 4 | [Threshold departures](outputs/figures/04_threshold_departures.png) | Maximum minus the monthly 95th-percentile reference threshold and minimum minus the 5th-percentile threshold; filled coloured points identify strict exceedances |
+| 5 | [Monthly extremes](outputs/figures/05_monthly_extremes.png) | Warm/cold extreme fractions at the 95th/5th percentiles; labels give extreme-day counts divided by valid-day counts |
+| 6 | [Threshold sensitivity](outputs/figures/06_threshold_sensitivity.png) | Extreme fractions for all three percentile pairs, using the same reference period and target year |
+| 7 | [Annual trend](outputs/figures/07_annual_trend.png) | Eligible annual estimates, exploratory regression and its unadjusted slope interval |
+
+![Sensitivity of warm and cold extreme fractions to the reference percentile pair](outputs/figures/06_threshold_sensitivity.png)
+
+The points outside the boxplot whiskers in Figure 2 are a display convention.
+The project's warm/cold extreme definition is the reference-percentile rule
+used in Figures 4-6.
+
 ## Methods and source
 
 Daily temperature range is maximum minus minimum. Missing values and nonempty
@@ -106,5 +139,5 @@ See [methods](docs/METHODS.md) and [data retrieval](docs/DATA_RETRIEVAL.md).
 Source: Environment and Climate Change Canada,
 [Historical Climate Data](https://climate.weather.gc.ca/historical_data/search_historic_data_e.html).
 
-Next stage: create and inspect the seven figures from these tables, then
-integrate the verified findings into the report and presentation preparation.
+Run the tests and reproduction commands above to check the analysis and
+regenerate the seven figures from the included data.
